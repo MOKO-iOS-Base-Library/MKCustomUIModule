@@ -56,6 +56,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// 右侧按钮的title字体大小，默认15
 @property (nonatomic, strong)UIFont *buttonLabelFont;
 
+/// 右侧按钮宽度，默认130，设置为0则使用默认值
+@property (nonatomic, assign)CGFloat buttonWidth;
+
 #pragma mark ------------------------- 底部label配置 ---------------------------------
 
 /// 底部note标签内容

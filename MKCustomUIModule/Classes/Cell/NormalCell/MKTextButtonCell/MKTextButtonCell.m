@@ -98,7 +98,7 @@ static CGFloat const selectButtonHeight = 30.f;
     
     [self.selectedButton mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.right.mas_equalTo(-offset_X);
-        make.width.mas_equalTo(selectButtonWidth);
+        make.width.mas_equalTo([self buttonWidth]);
         make.centerY.mas_equalTo(self.msgLabel.mas_centerY);
         make.height.mas_equalTo(selectButtonHeight);
     }];
@@ -172,11 +172,18 @@ static CGFloat const selectButtonHeight = 30.f;
     if (!ValidStr(self.msgLabel.text)) {
         return CGSizeMake(0, 0);
     }
-    CGFloat maxMsgWidth = self.contentView.frame.size.width - 3 * offset_X - selectButtonWidth;
+    CGFloat maxMsgWidth = self.contentView.frame.size.width - 3 * offset_X - [self buttonWidth];
     CGSize msgSize = [NSString sizeWithText:self.msgLabel.text
                                     andFont:self.msgLabel.font
                                  andMaxSize:CGSizeMake(maxMsgWidth, MAXFLOAT)];
     return CGSizeMake(maxMsgWidth, msgSize.height);
+}
+
+- (CGFloat)buttonWidth {
+    if (self.dataModel && self.dataModel.buttonWidth > 0) {
+        return self.dataModel.buttonWidth;
+    }
+    return selectButtonWidth;
 }
 
 - (CGSize)noteSize {
