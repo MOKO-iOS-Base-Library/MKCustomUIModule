@@ -20,6 +20,11 @@ let package = Package(
             name: "MKCustomUIModule",
             dependencies: ["MKBaseModuleLibrary"],
             path: "MKCustomUIModule",
+            exclude: [
+                "Classes/Vendor/MJRefresh/Info.plist",
+                "Classes/Vendor/MJRefresh/PrivacyInfo.xcprivacy",
+                "Classes/Vendor/MJRefresh/MJRefresh.bundle",
+            ],
             sources: ["Classes"],
             resources: [.process("Assets")],
             publicHeadersPath: "Classes/PublicHeaders",
